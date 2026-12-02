@@ -3111,12 +3111,17 @@ This will replace your current data.`)) {
       localStorage.setItem('liftlog_v1', JSON.stringify(data.workoutLog));
       if (data.bodyweightLog) localStorage.setItem('liftlog_bw_v1', JSON.stringify(data.bodyweightLog));
       if (data.program) localStorage.setItem('liftlog_program_v1', JSON.stringify(data.program));
+      if (data.programUlu) localStorage.setItem('liftlog_program_ulu_v1', JSON.stringify(data.programUlu));
+      if (data.programFb2) localStorage.setItem('liftlog_program_fb2_v1', JSON.stringify(data.programFb2));
+      if (data.activeProgram) localStorage.setItem('liftlog_active_program', data.activeProgram);
       if (data.timerSettings) localStorage.setItem('liftlog_timer_v1', JSON.stringify(data.timerSettings));
       showImportStatus(`Imported ${workoutCount} sessions successfully.`, true);
       loadSavedProgram();
+      reapplyS2FFlags();
+      reapplyAnchorSets();
       renderProgram();
       renderDayNames();
-          renderDataStats();
+      renderDataStats();
       event.target.value = '';
     } catch(err) {
       showImportStatus("Failed to read file — make sure it is a valid JSON backup.", false);
